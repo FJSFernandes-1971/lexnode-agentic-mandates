@@ -448,7 +448,7 @@ The example below illustrates a tightly bounded mandate (`READ_AND_STAGE_ONLY` /
     "governingProseKeccak256": "0x8c1b2e4f9a3d5c7e1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a19080706",
     "daoUriReference": "https://example-desci-dao.org/daouri.json",
     "effectiveFromUtc": "2027-01-01T00:00:00Z",
-    "expiresAtUtc": "2027-06-30T23:59:59Z"
+    "expiresAtUtc": "2027-06-30T00:00:00Z"
   },
   "principalEntity": {
     "daoName": "BioCommons Research Collective",

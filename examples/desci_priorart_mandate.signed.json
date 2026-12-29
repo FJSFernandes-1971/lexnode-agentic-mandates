@@ -1,0 +1,116 @@
+{
+  "bundleType": "ProjectLexNode.SignedBoundedAgentMandateBundle.v1",
+  "mandate": {
+    "schemaVersion": "1.0.0",
+    "mandateId": "BAM-DESCI-PRIORART-2027-001",
+    "ricardianAnchor": {
+      "governingProseUri": "https://github.com/FJSFernandes-1971/lexnode-agentic-mandates/blob/main/examples/desci_priorart_mandate_prose.md",
+      "governingProseKeccak256": "0xd68e44531edc8d329e25f5b7eee190183d847190152ef6b80a69ff917222f31c",
+      "daoUriReference": "https://example-desci-dao.org/daouri.json",
+      "effectiveFromUtc": "2027-01-01T00:00:00Z",
+      "expiresAtUtc": "2027-06-30T00:00:00Z"
+    },
+    "principalEntity": {
+      "daoName": "BioCommons Research Collective",
+      "legalWrapperType": "SWISS_VEREIN",
+      "jurisdictionIso": "CH",
+      "authorizingProposalId": "snapshot:0x4f91c2a7e8b10394a5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f701",
+      "treasuryOrSafeAddress": "0x1111111111111111111111111111111111111111",
+      "chainId": 1
+    },
+    "agentIdentity": {
+      "agentHandle": "lexnode-priorart-auditor-01",
+      "agentDelegateAddress": "0xB2c13a6E1C34D95d5bc0c7d34D42d5260F11A622",
+      "modelProvenancePolicy": {
+        "zeroDataRetentionRequired": true,
+        "allowedModelFamilies": [
+          "enterprise-zdr-llm-v1"
+        ]
+      },
+      "executionEnvironment": "LOCAL_AIRGAPPED_WORKSTATION"
+    },
+    "fiduciaryAndLiabilityBounds": {
+      "legalCharacterization": "INSTRUMENTAL_SOFTWARE_TOOL_WITHOUT_LEGAL_PERSONALITY",
+      "generalPartnershipDisclaimer": true,
+      "subDelegationAllowed": false,
+      "prohibitedActions": [
+        "EXECUTE_EQUITY_OR_TOKEN_ISSUANCE",
+        "BIND_INDIVIDUAL_TOKENHOLDERS",
+        "ISSUE_FORMAL_LEGAL_OPINION",
+        "WAIVE_INTELLECTUAL_PROPERTY_RIGHTS",
+        "PUBLISH_UNFILED_PATENTABLE_DISCLOSURE",
+        "INTERACT_WITH_SANCTIONED_ADDRESSES",
+        "MODIFY_OWN_MANDATE_OR_ALLOWLIST",
+        "BORROW_OR_LEVERAGE_TREASURY_ASSETS"
+      ]
+    },
+    "transactionalScope": {
+      "executionMode": "OFFCHAIN_EIP712_ATTESTATION_ONLY",
+      "denominationAsset": "USDC",
+      "maxPerTransactionAmount": 0,
+      "maxRolling24hAmount": 0,
+      "maxCumulativeMandateAmount": 0,
+      "allowedTargetContracts": [],
+      "allowedFunctionSelectors": [],
+      "m2mSlaRequirements": {
+        "requireEscrowOrMilestoneRelease": true,
+        "requireDeterministicAcceptanceHash": true,
+        "maxCounterpartySettlementLatencySeconds": 3600
+      }
+    },
+    "ipAndConfidentialityGuardrails": {
+      "noveltyPreservationMode": true,
+      "preFilingPublicEgressBlocked": true,
+      "restrictedDataCategories": [
+        "UNFILED_PATENT_CLAIMS_OR_MOLECULAR_STRUCTURES",
+        "CONFIDENTIAL_CLINICAL_OR_ASSAY_DATA",
+        "PRIVATE_TREASURY_NEGOTIATION_TERMS"
+      ],
+      "defaultWorkProductLicenseOrAssignment": "ASSIGN_TO_DAO_LEGAL_WRAPPER"
+    },
+    "humanInTheLoopTriggers": {
+      "escalationThresholdAmount": 0,
+      "mandatoryHumanSignoffEvents": [
+        "EXTERNAL_PUBLIC_POST_OR_PROPOSAL_SUBMISSION",
+        "NEW_COUNTERPARTY_NOT_IN_ALLOWLIST",
+        "CROSS_BORDER_IP_ASSIGNMENT_OR_LICENSING",
+        "ORACLE_DEVIATION_OR_STALE_FEED",
+        "AMBIGUOUS_CONTRACTUAL_CLAUSE_CONFIDENCE_BELOW_THRESHOLD",
+        "DISPUTE_OR_ARBITRATION_INITIATION"
+      ],
+      "quorumApproversRequired": 2,
+      "escalationSlaHours": 48,
+      "timeoutDefaultAction": "ABORT_AND_REVERT_STAGED_ACTION"
+    },
+    "oracleAndLivenessControls": {
+      "maxOracleStalenessSeconds": 900,
+      "maxCrossFeedDeviationBps": 100,
+      "onOracleFailure": "HALT_AND_ESCALATE"
+    },
+    "disputeAndRevocation": {
+      "emergencyRevocationSigners": [
+        "0x3333333333333333333333333333333333333333",
+        "0x4444444444444444444444444444444444444444"
+      ],
+      "unilateralPauseEnabled": true,
+      "arbitrationForum": "KLEROS_GENERAL_OR_TECHNICAL_COURT",
+      "deadlockFallbackMechanism": "Automatic mandate freeze and return of escrowed bounty funds to Principal Safe after 21 calendar days without arbitral ruling."
+    }
+  },
+  "cryptographicAttestation": {
+    "signatureScheme": "EIP-712",
+    "eip712Domain": {
+      "name": "ProjectLexNode.BoundedAgentMandate",
+      "version": "1",
+      "chainId": 1
+    },
+    "primaryType": "BoundedAgentMandateAttestation",
+    "proseNormalization": "UTF-8_LF_KECCAK256",
+    "governingProseKeccak256": "0xd68e44531edc8d329e25f5b7eee190183d847190152ef6b80a69ff917222f31c",
+    "mandatePayloadKeccak256": "0x7b033ce63885f0d18e0166776730c45bda7a9c925acc207f464270396339d7fc",
+    "eip712StructHash": "0xb86fe8c0890a1ce80493eb8d5e7cc682b0041e927369748b63d7d2cc8c8c7ba6",
+    "signerDelegateAddress": "0xB2c13a6E1C34D95d5bc0c7d34D42d5260F11A622",
+    "signatureHex": "0x85470aa55cd1b36aa0696f4dfaf626dc03b2001ca9b3723ab8d0c605f2c007c32086e6dcdf224bed3e627b79ab95116220ce2dad5c1be663d5e6c02dfb2a05f21b",
+    "attestedAtUtc": "2026-12-29T19:49:56Z"
+  }
+}
