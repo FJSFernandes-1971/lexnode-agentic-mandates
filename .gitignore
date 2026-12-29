@@ -1,0 +1,13 @@
+# Security Guardrails — Never commit secrets, keys, or local environment artifacts
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*mnemonic*
+private_node/
+__pycache__/
+.DS_Store
+Thumbs.db
