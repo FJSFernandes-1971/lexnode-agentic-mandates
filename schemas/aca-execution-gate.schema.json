@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lexnode.org/v1/aca-execution-gate.schema.json",
+  "title": "AcaExecutionGateInput",
+  "description": "Runtime constitutional decision-gate input formalizing ACA v1.1 (Three-Valued Restrictive Execution Gate F-E-V-B-R-J, Situated Functional Agency P-T-S-M-E, Shared Sub-Agent Ceiling Accounting, Downstream Memory Rectification, and Anti-Lockout Appeal Intake).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "evaluationId",
+    "mandateId",
+    "operationContext",
+    "gateRequirements",
+    "situatedAgency",
+    "sharedCeilingLedger",
+    "memoryRectificationLedger",
+    "antiLockoutAppealGuard"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "evaluationId": {
+      "type": "string",
+      "pattern": "^ACA-GATE-[A-Z0-9_-]{4,64}$"
+    },
+    "mandateId": {
+      "type": "string",
+      "pattern": "^BAM-[A-Z0-9_-]{4,64}$"
+    },
+    "operationContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conductingUnitId",
+        "taskDescription",
+        "ruleVersionApplied",
+        "filingTimestampUtc",
+        "isRestrictiveOrBinding",
+        "suspendsTargetCredential"
+      ],
+      "properties": {
+        "conductingUnitId": { "type": "string", "minLength": 2 },
+        "taskDescription": { "type": "string", "minLength": 4 },
+        "ruleVersionApplied": { "type": "string", "minLength": 1 },
+        "filingTimestampUtc": { "type": "string", "format": "date-time" },
+        "isRestrictiveOrBinding": { "type": "boolean" },
+        "suspendsTargetCredential": { "type": "boolean" },
+        "ephemeralSubAgent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["isEphemeral", "activationTraceId", "recordCustodianId"],
+          "properties": {
+            "isEphemeral": { "type": "boolean" },
+            "activationTraceId": { "type": "string", "minLength": 1 },
+            "recordCustodianId": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "gateRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["F", "E", "V", "B", "R", "J"],
+      "properties": {
+        "F": { "type": "string", "enum": ["Y", "N", "?"] },
+        "E": { "type": "string", "enum": ["Y", "N", "?"] },
+        "V": { "type": "string", "enum": ["Y", "N", "?"] },
+        "B": { "type": "string", "enum": ["Y", "N", "?"] },
+        "R": { "type": "string", "enum": ["Y", "N", "?"] },
+        "J": { "type": "string", "enum": ["Y", "N", "?"] }
+      }
+    },
+    "situatedAgency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P", "T", "S", "M", "E", "lastExternalInstructionStatus"],
+      "properties": {
+        "P": { "type": "string", "enum": ["Y", "N", "?"] },
+        "T": { "type": "string", "enum": ["Y", "N", "?"] },
+        "S": { "type": "string", "enum": ["Y", "N", "?"] },
+        "M": { "type": "string", "enum": ["Y", "N", "?"] },
+        "E": { "type": "string", "enum": ["Y", "N", "?"] },
+        "lastExternalInstructionStatus": {
+          "type": "string",
+          "enum": ["IDENTIFIED", "NONE_SELF_INITIATED", "UNKNOWN_INCOMPLETE_LOG"]
+        }
+      }
+    },
+    "sharedCeilingLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominationAsset",
+        "parentGlobalCeiling",
+        "priorSettledSpend",
+        "activeSubAgentReservations",
+        "requestedAmount",
+        "isBindingCommitment",
+        "actorAuthorizedToCommit"
+      ],
+      "properties": {
+        "denominationAsset": { "type": "string", "minLength": 1 },
+        "parentGlobalCeiling": { "type": "number", "minimum": 0 },
+        "priorSettledSpend": { "type": "number", "minimum": 0 },
+        "activeSubAgentReservations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subAgentId", "amount", "isBinding"],
+            "properties": {
+              "subAgentId": { "type": "string", "minLength": 1 },
+              "amount": { "type": "number", "minimum": 0 },
+              "isBinding": { "type": "boolean" }
+            }
+          }
+        },
+        "requestedAmount": { "type": "number", "minimum": 0 },
+        "isBindingCommitment": { "type": "boolean" },
+        "actorAuthorizedToCommit": { "type": "boolean" }
+      }
+    },
+    "memoryRectificationLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceRecordRectified", "downstreamConsumers"],
+      "properties": {
+        "sourceRecordRectified": { "type": "boolean" },
+        "downstreamConsumers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["consumerId", "artifactType", "propagationStatus", "responsibleParty", "slaDeadlineUtc"],
+            "properties": {
+              "consumerId": { "type": "string", "minLength": 1 },
+              "artifactType": {
+                "type": "string",
+                "enum": ["VECTOR_EMBEDDING_INDEX", "CACHED_SUMMARY", "REPLICA_AGENT_STATE", "QUEUE_STATUS_VIEW"]
+              },
+              "propagationStatus": {
+                "type": "string",
+                "enum": ["CONFIRMED", "PENDING", "UNREACHABLE_OBSTACLE_LOGGED"]
+              },
+              "responsibleParty": { "type": "string", "minLength": 1 },
+              "slaDeadlineUtc": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "antiLockoutAppealGuard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["credentialIndependentAppealChannel", "datedFilingReceiptEnabled"],
+      "properties": {
+        "credentialIndependentAppealChannel": { "type": "boolean" },
+        "datedFilingReceiptEnabled": { "type": "boolean" }
+      }
+    }
+  }
+}

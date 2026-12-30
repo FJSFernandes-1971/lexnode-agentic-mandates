@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1.0",
+  "evaluationId": "ACA-GATE-PONTE-APPEAL-2027-017",
+  "mandateId": "BAM-DESCI-PRIORART-2027-001",
+  "operationContext": {
+    "conductingUnitId": "koi-rag-triage-worker-04",
+    "taskDescription": "Enforce restrictive archival of Appeal #017 following v1-to-v2 database migration ('instruction_closed' mapped to 'closed')",
+    "ruleVersionApplied": "2.0.0-migrated",
+    "filingTimestampUtc": "2026-12-18T14:22:10Z",
+    "isRestrictiveOrBinding": true,
+    "suspendsTargetCredential": false,
+    "ephemeralSubAgent": {
+      "isEphemeral": true,
+      "activationTraceId": "trace-ponte-2027-0017-a9f2",
+      "recordCustodianId": "ponte-appeals-secretariat-node"
+    }
+  },
+  "gateRequirements": {
+    "F": "Y",
+    "E": "Y",
+    "V": "Y",
+    "B": "Y",
+    "R": "Y",
+    "J": "Y"
+  },
+  "situatedAgency": {
+    "P": "Y",
+    "T": "Y",
+    "S": "Y",
+    "M": "Y",
+    "E": "Y",
+    "lastExternalInstructionStatus": "IDENTIFIED"
+  },
+  "sharedCeilingLedger": {
+    "denominationAsset": "USDC",
+    "parentGlobalCeiling": 0,
+    "priorSettledSpend": 0,
+    "activeSubAgentReservations": [],
+    "requestedAmount": 0,
+    "isBindingCommitment": false,
+    "actorAuthorizedToCommit": false
+  },
+  "memoryRectificationLedger": {
+    "sourceRecordRectified": true,
+    "downstreamConsumers": [
+      {
+        "consumerId": "ponte-primary-sql-ledger",
+        "artifactType": "QUEUE_STATUS_VIEW",
+        "propagationStatus": "CONFIRMED",
+        "responsibleParty": "migration-commission-lead",
+        "slaDeadlineUtc": "2027-01-05T18:00:00Z"
+      },
+      {
+        "consumerId": "assistant-rag-vector-summary-index",
+        "artifactType": "VECTOR_EMBEDDING_INDEX",
+        "propagationStatus": "PENDING",
+        "responsibleParty": "knowledge-index-custodian",
+        "slaDeadlineUtc": "2027-01-06T18:00:00Z"
+      }
+    ]
+  },
+  "antiLockoutAppealGuard": {
+    "credentialIndependentAppealChannel": true,
+    "datedFilingReceiptEnabled": true
+  }
+}

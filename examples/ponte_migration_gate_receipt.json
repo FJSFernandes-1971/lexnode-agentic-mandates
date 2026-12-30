@@ -1,0 +1,69 @@
+{
+  "receiptType": "ProjectLexNode.AcaExecutionGateReceipt.v1",
+  "doctrinalStandard": "ACA-v1.1 (ACA-01 Arts. 3125-3285; ACA-02 Arts. 13-243)",
+  "evaluationId": "ACA-GATE-PONTE-APPEAL-2027-017",
+  "mandateId": "BAM-DESCI-PRIORART-2027-001",
+  "filingPriorityPreserved": true,
+  "filingTimestampUtc": "2026-12-18T14:22:10Z",
+  "ruleVersionApplied": "2.0.0-migrated",
+  "restrictiveExecutionGate": {
+    "declaredRequirements": {
+      "F": "Y",
+      "E": "Y",
+      "V": "Y",
+      "B": "Y",
+      "R": "Y",
+      "J": "Y"
+    },
+    "effectiveRequirements": {
+      "F": "Y",
+      "E": "Y",
+      "V": "Y",
+      "B": "?",
+      "R": "Y",
+      "J": "Y"
+    },
+    "trivalentCode": "YYY?YY",
+    "trivalentOutcome": "SUSPEND_EFFECT",
+    "binaryProjectionCode": "b111011",
+    "binaryOutcome": "SUSPEND_EFFECT",
+    "executionPermitted": false,
+    "constitutionalOverridesApplied": [
+      "ACA-01 Art. 3170 / ACA-02 Art. 242 Override: source rectified but downstream indexes still unconfirmed (assistant-rag-vector-summary-index) -> B downgraded to '?'."
+    ]
+  },
+  "situatedFunctionalAgency": {
+    "agencyTupleCode": "YYYYY",
+    "classification": "RECOGNIZED",
+    "lastExternalInstructionStatus": "IDENTIFIED",
+    "legalPersonalityImplied": false
+  },
+  "sharedCeilingAccounting": {
+    "denominationAsset": "USDC",
+    "parentGlobalCeiling": 0,
+    "priorSettledSpend": 0,
+    "activeBindingSubAgentHolds": 0,
+    "requestedBindingCommitment": 0.0,
+    "projectedAggregateCommitment": 0.0,
+    "remainingCeilingIfExecuted": 0.0,
+    "withinSharedCeiling": true
+  },
+  "downstreamMemoryRectification": {
+    "sourceRecordRectified": true,
+    "pendingDownstreamConsumersCount": 1,
+    "pendingDownstreamConsumers": [
+      {
+        "consumerId": "assistant-rag-vector-summary-index",
+        "artifactType": "VECTOR_EMBEDDING_INDEX",
+        "propagationStatus": "PENDING",
+        "responsibleParty": "knowledge-index-custodian",
+        "slaDeadlineUtc": "2027-01-06T18:00:00Z"
+      }
+    ]
+  },
+  "evaluatedAtUtc": "2026-12-30T00:03:25Z",
+  "receiptIntegrityAnchor": {
+    "hashAlgorithm": "KECCAK256",
+    "canonicalPayloadDigest": "0x431b32bcfaa478e4c465311e81e44acf733ce0dbb0482d73dc902d15a6571e9d"
+  }
+}
