@@ -7,6 +7,8 @@
 [![Attestation](https://img.shields.io/badge/Cryptography-EIP--712%20%2B%20Ricardian%20Keccak256-6366f1)](./tools/bam_verifier.py)
 [![Interoperability](https://img.shields.io/badge/Alignment-EIP--4824%20%7C%20Zodiac%20%7C%20DAOIP--5%20%7C%20Kleros-3b82f6)](./schemas/BOUNDED_AGENT_MANDATE_RFC.md)
 
+> **Applied Legal-Engineering & Agentic Governance Audits (RaaS Portal & 1-Page Scope PDF):** [https://fjsfernandes-1971.github.io/lexnode-agentic-mandates/](https://fjsfernandes-1971.github.io/lexnode-agentic-mandates/)
+
 **Project LexNode** is an applied legal-engineering and algorithmic governance research node designing constitutional guardrails, dual-layer Ricardian mandates, machine-to-machine (M2M) contracting stress-tests, and transnational intellectual property / confidentiality protocols (PCT / Paris Convention / TRIPS framework) for autonomous AI agents interacting with Decentralized Autonomous Organizations (DAOs) and digital public infrastructure.
 
 ---
